@@ -1,0 +1,24 @@
+server:
+  port: 8888  # Port de la Gateway
+
+spring:
+  application:
+    name: gateway  # Nom du service (mettre en minuscule)
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true  # Router automatiquement vers les microservices Eureka
+          lower-case-service-id: false
+
+    discovery:
+      enabled: true  # Active la découverte de services
+
+eureka:
+  instance:
+    hostname: localhost
+
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
